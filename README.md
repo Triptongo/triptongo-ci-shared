@@ -22,7 +22,7 @@ CI/CD glue that needs cross-owner reach.
 ```yaml
 jobs:
   deploy-staging:
-    uses: Triptongo/triptongo-ci-shared/.github/workflows/post-merge-deploy.yml@main
+    uses: Triptongo/triptongo-ci-shared/.github/workflows/post-merge-deploy.yml@cad43405201e89f19c36737122bb7dc411ca57cf # v1.0.0
     with:
       environment: staging
       ref: ${{ github.event.workflow_run.head_sha }}
@@ -34,3 +34,11 @@ jobs:
 ```
 
 See `.github/workflows/post-merge-deploy.yml` for the full input list.
+
+Pin the commit of a release tag, never `@main`: with `secrets: inherit` this workflow receives the
+caller's secrets.
+
+## Releasing a change
+
+After merging a change to the workflow, create a new `vX.Y.Z` tag on `main`. Without a tag, Dependabot
+does not offer the update to callers. Callers that are still on `@main` get the change on merge.

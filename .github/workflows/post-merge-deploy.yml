@@ -1,8 +1,9 @@
 name: Post-Merge Deploy (reusable)
 
 # Reusable workflow — called by each Track App repo's own .github/workflows/deploy.yml
-# via `uses: Triptongo/triptongo-ci-shared/.github/workflows/post-merge-deploy.yml@main`.
-# Never copy this file into a Track App repo — reference it, so a fix here reaches every repo at once.
+# via `uses: Triptongo/triptongo-ci-shared/.github/workflows/post-merge-deploy.yml@<sha> # vX.Y.Z`.
+# Never copy this file into a Track App repo — reference it, pinned to the commit of a release tag.
+# Every change here needs a new tag: that is what Dependabot offers to each caller (see README).
 #
 # Public repo on purpose: reusable workflows can't be shared across GitHub owners (org/user
 # accounts) when private — only "same owner" or "public". This lets Track Apps outside the
